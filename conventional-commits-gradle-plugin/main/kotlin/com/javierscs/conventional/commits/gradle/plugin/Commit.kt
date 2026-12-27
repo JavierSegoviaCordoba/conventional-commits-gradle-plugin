@@ -45,8 +45,9 @@ data class Commit(val hash: String, val content: String) {
 
     private val isBreakingChangeOnBody = body?.startsWith("BREAKING CHANGE: ") ?: false
 
-    private val isBreakingChangeOnFooters: Boolean =
-        footers.any { it.startsWith("BREAKING CHANGE: ") }
+    private val isBreakingChangeOnFooters: Boolean = footers.any {
+        it.startsWith("BREAKING CHANGE: ")
+    }
 
     val isBreakingChange: Boolean =
         isBreakingChangeOnMessage || isBreakingChangeOnBody || isBreakingChangeOnFooters
@@ -80,6 +81,7 @@ data class Commit(val hash: String, val content: String) {
         Style("perf"),
         Test("style"),
         ;
+
         override fun toString() = description
     }
 }
